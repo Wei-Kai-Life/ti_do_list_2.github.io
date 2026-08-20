@@ -17,6 +17,12 @@
   background-color: cadetblue;
 }
 
+@media (max-width: 500px) {
+  #app .list_container {
+    width: 400px;
+  }
+}
+
 #app .list_container .heading {
   margin: 0 auto 20px auto;
   width: 300px;
@@ -39,6 +45,12 @@
   outline-color: white;
   width: 380px;
   background-color: unset;
+}
+
+@media (max-width: 500px) {
+  .add_space .add_content {
+    width: 300px;
+  }
 }
 
 .add_space ::-webkit-input-placeholder {
@@ -117,6 +129,12 @@
   height: 35px;
   line-height: 35px;
   font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  .check_btns {
+    right: 31px;
+  }
 }
 
 .check_btns .this_all_btn {
@@ -242,6 +260,12 @@
   width: 300px;
 }
 
+@media (max-width: 500px) {
+  .to_do_items {
+    width: 200px;
+  }
+}
+
 .to_do_items .to_do_item {
   cursor: pointer;
   display: block;
@@ -249,6 +273,12 @@
   height: 30px;
   line-height: 30px;
   font-size: 16px;
+}
+
+@media (max-width: 500px) {
+  .to_do_items .to_do_item {
+    width: 200px;
+  }
 }
 
 .to_do_items .hide_to_do_item {
@@ -259,6 +289,12 @@
   width: 300px;
   height: 30px;
   line-height: 30px;
+}
+
+@media (max-width: 500px) {
+  .to_do_items .hide_to_do_item {
+    width: 200px;
+  }
 }
 
 .to_do_items .hide_to_do_item .to_do_item_input {
@@ -332,6 +368,12 @@
   padding: 5px;
   width: 390px;
   background-color: #345b96;
+}
+
+@media (max-width: 500px) {
+  .finished_space {
+    width: 340px;
+  }
 }
 
 .finished_space .title {
