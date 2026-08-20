@@ -3,19 +3,16 @@
   width: 100%;
   min-height: 500px;
 }
-
 #app .list_container {
   position: relative;
   margin: auto;
   border-radius: 20px;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
+  box-sizing: border-box;
   padding: 20px 40px 20px 30px;
   width: 500px;
   height: 100%;
-  background-color: cadetblue;
+  background-color: rgb(95, 158, 160);
 }
-
 #app .list_container .heading {
   margin: 0 auto 20px auto;
   width: 300px;
@@ -24,42 +21,24 @@
 }
 
 .add_space {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
+  justify-content: space-between;
 }
-
 .add_space .add_content {
   border: none;
-  border-bottom: 2px #d3d00c solid;
+  border-bottom: 2px rgb(211, 208, 12) solid;
   outline-color: white;
   width: 380px;
   background-color: unset;
 }
-
-.add_space ::-webkit-input-placeholder {
+.add_space ::-moz-placeholder {
   letter-spacing: 2px;
   font-size: 12px;
 }
-
-.add_space :-ms-input-placeholder {
-  letter-spacing: 2px;
-  font-size: 12px;
-}
-
-.add_space ::-ms-input-placeholder {
-  letter-spacing: 2px;
-  font-size: 12px;
-}
-
 .add_space ::placeholder {
   letter-spacing: 2px;
   font-size: 12px;
 }
-
 .add_space .add_icon {
   border-radius: 100%;
   width: 30px;
@@ -69,7 +48,6 @@
   background-size: contain;
   background-position: center;
 }
-
 .add_space .add_icon:hover {
   opacity: 0.9;
 }
@@ -78,14 +56,11 @@
   position: absolute;
   top: 115px;
   right: 60px;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
   height: 35px;
   line-height: 35px;
   font-weight: bold;
 }
-
 .check_btns .this_all_btn {
   cursor: pointer;
   margin: 0 10px 0 0;
@@ -95,18 +70,16 @@
   border-radius: 10px 10px 0 0;
   color: #000;
 }
-
 .check_btns .this_all_btn_act {
   cursor: pointer;
   margin: 0 10px 0 0;
   width: 70px;
   text-align: center;
   border: 1px #ff0 solid;
-  background-color: #5c81b9;
+  background-color: rgb(92, 129, 185);
   border-radius: 10px 10px 0 0;
   color: #000;
 }
-
 .check_btns .this_to_do_btn {
   cursor: pointer;
   margin: 0 10px 0 0;
@@ -115,17 +88,15 @@
   border: 1px #ff0 solid;
   border-radius: 10px 10px 0 0;
 }
-
 .check_btns .this_to_do_btn_act {
   cursor: pointer;
   margin: 0 10px 0 0;
   width: 70px;
   text-align: center;
   border: 1px #ff0 solid;
-  background-color: #5c81b9;
+  background-color: rgb(92, 129, 185);
   border-radius: 10px 10px 0 0;
 }
-
 .check_btns .this_today_btn {
   cursor: pointer;
   margin: 0 10px 0 0;
@@ -134,34 +105,31 @@
   border: 1px #ff0 solid;
   border-radius: 10px 10px 0 0;
 }
-
 .check_btns .this_today_btn_act {
   cursor: pointer;
   margin: 0 10px 0 0;
   width: 80px;
   text-align: center;
   border: 1px #ff0 solid;
-  background-color: #5c81b9;
+  background-color: rgb(92, 129, 185);
   border-radius: 10px 10px 0 0;
 }
-
 .check_btns .this_finished_btn {
   cursor: pointer;
   width: 70px;
   text-align: center;
   border: 1px #ff0 solid;
   border-radius: 10px 10px 0 0;
-  color: 000;
+  color: 0;
 }
-
 .check_btns .this_finished_btn_act {
   cursor: pointer;
   width: 70px;
   text-align: center;
   border: 1px #ff0 solid;
-  background-color: #5c81b9;
+  background-color: rgb(92, 129, 185);
   border-radius: 10px 10px 0 0;
-  color: 000;
+  color: 0;
 }
 
 .to_do_space {
@@ -172,21 +140,21 @@
   padding: 5px;
   width: 100%;
 }
-
 .to_do_space .title {
   margin: 0 0 10px 0;
   font-weight: bold;
   font-size: 20px;
   letter-spacing: 2px;
 }
-
+.to_do_space .loading_text {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  padding: 15px 0;
+}
 .to_do_space .to_do_flex {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
+  justify-content: space-between;
   margin: 10px 0 0 0;
   border-radius: 5px;
   padding: 5px 5px 5px 5px;
@@ -201,7 +169,6 @@
   padding: 0 0 0 10px;
   width: 200px;
 }
-
 .to_do_items .to_do_item {
   cursor: pointer;
   display: block;
@@ -210,7 +177,6 @@
   line-height: 30px;
   font-size: 16px;
 }
-
 .to_do_items .hide_to_do_item {
   display: block;
   border: none;
@@ -220,12 +186,11 @@
   height: 30px;
   line-height: 30px;
 }
-
 .to_do_items .hide_to_do_item .to_do_item_input {
   margin: 0;
   border: 2px white solid;
   outline-color: white;
-  padding: 0 0  0 5px;
+  padding: 0 0 0 5px;
   width: 100%;
   height: 90%;
   font-size: 16px;
@@ -233,11 +198,8 @@
 }
 
 .to_do_icons {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
 }
-
 .to_do_icons .finished_modify_icon {
   margin: 2px 50px 0 10px;
   border: 1px #000 solid;
@@ -248,13 +210,11 @@
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
-  background-color: #bbc2bf;
+  background-color: rgb(187, 194, 191);
 }
-
 .to_do_icons .finished_modify_icon:hover {
   opacity: 0.5;
 }
-
 .to_do_icons .to_do_finished_icon {
   cursor: pointer;
   border-radius: 100%;
@@ -265,11 +225,9 @@
   background-size: contain;
   background-position: center;
 }
-
 .to_do_icons .to_do_finished_icon:hover {
   opacity: 0.5;
 }
-
 .to_do_icons .to_do_trash_icon {
   margin: 2px 10px 0 10px;
   width: 25px;
@@ -279,7 +237,6 @@
   background-size: contain;
   background-position: center;
 }
-
 .to_do_icons .to_do_trash_icon:hover {
   opacity: 0.5;
 }
@@ -291,9 +248,8 @@
   border-radius: 5px;
   padding: 5px;
   width: 430px;
-  background-color: #345b96;
+  background-color: rgb(52, 91, 150);
 }
-
 .finished_space .title {
   display: inline-block;
   margin: 0 0 10px 0;
@@ -303,24 +259,16 @@
   letter-spacing: 2px;
   color: #000;
 }
-
 .finished_space .clear_all {
   cursor: pointer;
 }
-
 .finished_space .clear_all:hover {
   color: #f00;
-  -webkit-transition: 0.5s;
   transition: 0.5s;
 }
-
 .finished_space .finished_flex {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
+  justify-content: space-between;
   margin: 10px 0 0 0;
   border-radius: 5px;
   padding: 5px 5px 5px 0;
@@ -334,9 +282,8 @@
 .finished_items {
   width: 200px;
 }
-
 .finished_items .finished_item {
-  padding: 0 0  0 5px;
+  padding: 0 0 0 5px;
   width: 300px;
   height: 30px;
   line-height: 30px;
@@ -344,27 +291,21 @@
 }
 
 .finished_icons {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
 }
-
 .finished_icons .finished_return_icon {
   border-radius: 100%;
   width: 30px;
   height: 30px;
-  -webkit-filter: hue-rotate(90deg);
-          filter: hue-rotate(90deg);
+  filter: hue-rotate(90deg);
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAilBMVEUAAAD////y8vL5+fn7+/v19fVQUFDx8fFVVVXa2tq1tbW7u7ve3t7q6upbW1uysrJMTEw8PDxra2vIyMgJCQmKiopBQUGamppxcXGkpKTj4+NeXl4lJSUTExNHR0djY2MxMTEcHByFhYXQ0NDFxcWXl5d9fX0zMzMbGxuYmJgjIyMQEBBwcHCqqqqu6ijjAAAOg0lEQVR4nNWdD1erOBOHgSRLKVRtbbXUqtWqd/f6+v2/3gtJgAQSkkxog79z9lxXKeUh/2cmkyhWC3Np/uxwHSJZ/lPu9ov16fjv8zbaPr8dT+vFflf+5BlBoK+1frrqv0jzJ8RkugO/TP1VaZHvNg/RuB42u7xIbW5n+7XCdfU7UBMib8BsuX95NsB1en7ZL7PuhtMBVohKQmR3C6x5EUW5+LaG6/S9eMzoTQ0Pbv90FFFFiAiT6Rb8MumJkvwLANfpa7kyAVo+HX0JakICBlzdPnnhMT3djkHav36GqKilloDNN5H2F8ubCfCYbpa6qkqG71UDSBEVPQ0mCZURMOHX8f/P9pPhMe0zJSD/WhvAGjEeEDaAiRNgWq4n5qu1LlMoYPVgbUH3CCGAh/cL4DG9H4CAFJFdJhMCALPXi/HVehUqqwtgjRgPCRNnwPPdRflq3Z1lwNQOsO0hREJHQBRnUwwOZj1lAqBlCbaAIqEjYFxctn6Kei3AgAKhWxtEq8v1Lyp9rZALYNL9qiG0HiZS+obS8qp8tcoUAUqwI3QqQXx/ifHPpPWHaUGoAmwIXQBR6je5huvLDlCmYISEWAMSlAfiq3VvAyj/mhIiTmgBiFabgIDVdJXonk4DSAnrZYIlIP44BgWMouNZ/XTqKsoIESc0AxK0C8xXa+cEWBFiTmgeJlBhMitdR+vhCllXRWvCerVvs+BNE5xvQ7M16nc4ymGiR2iuougzNJegR9sSbAmNgCS9zizbVq+2gJzQCIgOp9BMPf1pDQDjgIzQDHj+G5pooGMhA+oGyprQCIg/QuModS+VoI4iMro3KsCf0CwaLY1VlBIaAdH1V0q2uo2NgDrfkwj4GJpjRI/IBGgirKroHCZqeu2wAdBAWJXgvAErRDQOOE448yrK9GjoScYIqyo6306m0w+YcMbDhKzlGKDSQ9oAonkO9EON2DbUPuAG8Bz6ya1VaAGRlrBaTRzmNxfV6Tjww3EKpCWsuuD0FPq5HfRHB6gjrE0W81oPmvSqoiBawqoE8ZxW9DYqFYBawtpkEdLsC1O/Q21iFRSEVRUlxWyMTtbayhY4kmgJqWV7HmZDNz3IgIxQEU9DLdtzn26r9SkBUkJFPA0tQa+5zDnc62kN/iRlhIroS+pdWvn4Jqpvua53WNCRdCVYE9JVRzQATJCPd4n2aMEQ9wJgooqnYYA+AwXvsoMhfsSDoI2oD5ikHl/QNoRgbZG3wQ5QJOQ+eg8XtuDaC1WKX7FcgiIhAyT38LtLs4pQiB+0kgqBU5EMmKTwKAsJEKNA4QzrVCrBjrAJBIIbZiTvcz13D1SKZS/sJpIAkxX4xvc9wOprApXiSo4rYoRNRBS89QwBgyH2om4iBsgIUQG9a7+Kcn9XmEGjGBBiHm1CYmi0oQYwUI/62ifEPNqExBnwlqoqyj2WQUrxLBM20SbVEwFNMyOAMQ4RYfQkE7JYDBrSDLufXEVTCRCFCGKUH6mNp6l+hsVsa9tgXYJhAKM7BWH1I6wVjlbRl4mf3FpZn5AOkaCOdAwwUBWt9dojpIAHyJ3mWEWpDjIh/QkydI2WYFB73btIyHyokIXvaBsMbJBMO0LuJAYsKsaqaMA2yFR2hPwH9yeabRukWreE/F/3oWK+bZAp6xE6b5CcOyC3LHYrYNfPz3Cq1pdsTVw6fnqmA72kpUTouEl5zsNEqxuR0NE8M+thohN1KHL/4a3TJ+c9THS6jbt4Gqel7+x70UZPdTQGI0xcPvcr2iBT2nq5XbxNY8MEOV3qWWFa4obQwa45VoLx5uUfpe641H+t9LI+2qd6sddXW0snAtSJp9AY21mFSZJm5W66zBpMDaG9HRgEaJ3Lomo1yf1/fyYkzHjknvXC6aKA/G4oLj4ng3yMWbTJYj6AfGNIPpEJaxGzOY1lyqPrAVaaZrf4lhFaLg2vAij87haSa6qvjBLarSvGpmqTAUq9LZnAObekhFaL32uXIJV/gOSeEtq06iCA1ZrHdxb4UhOmFrOJsanaBQFjgHVF1nNaEVqM99+iV/VCJai7nacDsqgIbSr7tvN0XK+KcvntS8orQruX1CBeHTCOvSLOdxWhZSRiFgrQLxhgUxFadle0ol6qDRq2n3mEgz7Ekb2ltAhTgtV79QnpRRGxvzhDQQBJSqBBIpVI5PLhM7oEoKGK0rQr8HC7LHKZGW1rxCuNg/LtMDjzXR65baI8I6PJwi5Br+11Tcw2OB7tJ3Isf02GH6bNP4vGtrQwSL5us3u8LVS1tQtpho6KZeQ6K1KmFeXy29C3fh+8PqHGI+BuyF3kOrXdjiEePGO8HmRGqUkDZ2/7yNZI00mPSPw2o9RaCBlL5ah7DLxhBLCH6BCJ734bqlxZgjF0frqOTu4f0lRUFqPqn6rnPzUgKB4mqvhA71y1d7rp1/1L8UsJ6OzGZTpG/4IeYliK3ROhE+iWgsrhzpdaILPNWwT0iPQRxVeenGD37HSPhyXo6ARs9BwBt8P22qJcp7w3un8f+jtfqCAxzB7bfTMt4ASl+IVVU1vYkAhnLLSA1QzEt7vJiGLuDllEbaHtkD6FFtC/om6QYnFC3txv9BwBPtSIt0X1cin1LEVl2m7A9OQNNh42yrSA3k59ZdIZgMHmCJnTCMpGFrx+iBsVIaCrOUHmpYK2Z6QD9G2LKkLAmL8GrC1kMUT1Uj3xaQKqg0oAiQIWzuvDgc4jicR9JnCq6T1gV8/eeY0/1HnE2OIx9KuSPwEGxJ2rnUah7ZjtBl5Rc8XdAPaoR0dbm1ojhg245+hjmjL8cbKXaqXNteXhN1LVDEA7zJ1s3nppStHH96d6a4BkAZmL38L1efycmyp3BqDCEQff07gUpejl2lwP7wfa2IOs/YdGDRD93NPD3F0xxu6D94O9D9iovgXOMy/oYQgI8c9srP34NsomBDwqABPAXH5nGYthKQHRN6HdYLyvAQH9fm4XT2OtFtE3de2dAjBBbpsmqArLmChbNW3ROzev8vADQEdDY6Ks4tqslU0C2D8yh5lPU/fY4Rf72ERrZRMAvigBCWTt5BBfaqtt5r1a+TdRAYKSwSxdYoSvpr8HJWACmX1lTnHeV9IN1gAChrXvOHaK1b+K3mM1YALpEVmsPvbvGabTa3+N0gFCMq+UlBDh2TTEp8GqVwicgtS0+n3VWSMc9j1dSs9/Xv73MQyoEQBBmfLihjBMTq677JwVTIeVMrhNDH2D7BT6agjxtCOirW5sjzOsAUF9Rd4QIngeOh8txvkkQNgTJi0hNAWWn27sAWGGCJYQi7ZDx73cE2mcUAKERXrfcsL6DkGq6SihBAhcpK84If1n6u2pNhojlACBWdaknAoTry+cnsAICEpgFfXzYkxlNXWRnlACBEeR9TIlT7sMtpKWUAIsoEaWXn6aEItEHeEUbTAa5hiCBHJ4SkMoAcKHsUGeKIhLwFNqQgnQo+00XoHu9AefROUwKQlFwMLnKB+er008Denq6WJVhAIg8XI3cFOBdIIHdNgBS0EobKRZeoSjRY1jp3dGCTSJMFRDwi5zxPLkd2+W+7J/Csu1B4wBIWZ4qCi9rX/1UIGH58yAd0/B1CfESf1Ixe0Ec+Q7BjggvPI5a099Qlzk79N4pM8McHhW0HUXwg/L20Y/Zfm5OU125yea0kd1VtDvOSxvXGeaRp8S9s+Z+V1nrelUFSHtswjNjywTTukPDqeCnVOiPg0p0IENk6o5iEV5GhIJY1ecVkmzA4sZaCRCMucTqm1V4nZqOyCs2T3OmZmH1okMKBLSwv0158fq9EHEKioR8trrc97TDPSF5RIUCElbuKEf0ktpH7AlFDaGeJxpFVw56gM2hNLOlwCWxYm0GQJyQkQEwJiEODllCh1XZADICFFzGhL/5W+dgX+gISAl5GcFCTtfftthwEw7rAAUT0MSd77MKx+wndaKKhqLpyFJW3t+4/y0ICrA9iSd/uas3zdk0IFCEfvQEA42Z80oUMpKn1gN2BAqdp9d23zqpydNCTaEyj9NmbL40jqlRJdSixKq/+S7G/uK+nvQArKYKPWffpHVpt7HqqNoT0NS6bd0qB8jgN1pSEqFCXhz1Q8eS2un3BTeKUiwlKPKUUAT4S8YFh/HqqiRECco3Gn3dtoZAMcJ6TRh3oi78SpqIGRGHTTnimqqouOErWV1ig3tl1FpBsR6QiGB6lx71PFhglHoCaUMsfMc+nMLQKQl7KXAzXyCdy6jv2NTtRZQSzjIEAvY+3dZnQ5WgDpCVRLjea0Xn/TLpVZoGKkwBjiv6c0nsgHUEuqSGM+nv8l1JgsZUEeoT0O9modzcV1oTRYCYKIlHE0kPocp3I6ozYY9QGU8jREwjs+hTRt/P5SW7SEgJcTDWZsxUzoJ65narFS+CRWgOp7GKtd9yA4nR2rTvQIw4TZSmdAymX8oR/hXqvAPKgCZI5gbgSVC29MKJjpRy1Hrj4GPXg3IIXo7SlwASULS68fdlE0kkCVgM5oLhPaA9QtaXbeqvpPmyR0BBUInwPqy4noz1ddCiBVxA+wIbc98EWMasutEaz5lcWwaxBrA4WlbDaHbgRptMz5fPjb87mx/nonqIBxOiIkToJACN7tsXX3NYj9AToh5rALohJXD5XbbvB/E1w8CZISYnfUKPkImLS8xPq7LNPYHpISYH2drPEJGA1grm3q6um+zavkBsngahKwA+XvQ5GNFy+m2S98s2y/B/FtNfbz26SJmr1G78l0Aa61upxg+nm7FFMK+gHU8DcY2xxJZANZKl35zna9cnnEgO0Csf7oIY4ZoAuQyfFNcX5A9LiDZ+r8X5SBHqOWpUHjkOlqG2JRlpL2FEbC5KFvuX+x3YT+/7JeqJK+OgOpokzieGrC9LC3y3cYUIfew2eVFOvq1fk9HRwvjLbBVQauvQyTLf8rdfrE+Hd+et9H2+e14Wi/2u8efPBtt1pZfi8ev+z9nw7VJeJCdUQAAAABJRU5ErkJggg==");
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
 }
-
 .finished_icons .finished_return_icon:hover {
   opacity: 0.5;
 }
-
 .finished_icons .finished_trash_icon {
   margin: 2px 10px 0 10px;
   width: 25px;
@@ -374,8 +315,6 @@
   background-size: contain;
   background-position: center;
 }
-
 .finished_icons .finished_trash_icon:hover {
   opacity: 0.5;
-}
-/*# sourceMappingURL=to_do_list.css.map */
+}/*# sourceMappingURL=to_do_list.css.map */

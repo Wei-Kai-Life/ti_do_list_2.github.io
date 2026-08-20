@@ -1,8 +1,9 @@
-#app{
+#app {
     margin: 100px 0 0 0;
     width: 100%;
     min-height: 500px;
-    .list_container{
+
+    .list_container {
         position: relative;
         margin: auto;
         border-radius: 20px;
@@ -11,7 +12,8 @@
         width: 500px;
         height: 100%;
         background-color: rgb(95, 158, 160);
-        .heading{
+
+        .heading {
             margin: 0 auto 20px auto;
             width: 300px;
             text-align: center;
@@ -19,21 +21,25 @@
         }
     }
 }
-.add_space{
+
+.add_space {
     display: flex;
     justify-content: space-between;
-    .add_content{
+
+    .add_content {
         border: none;
         border-bottom: 2px rgb(211, 208, 12) solid;
         outline-color: white;
         width: 380px;
         background-color: unset;
     }
-    ::placeholder{
+
+    ::placeholder {
         letter-spacing: 2px;
         font-size: 12px;
     }
-    .add_icon{
+
+    .add_icon {
         border-radius: 100%;
         width: 30px;
         height: 30px;
@@ -42,19 +48,23 @@
         background-size: contain;
         background-position: center;
     }
-    .add_icon:hover{
+
+    .add_icon:hover {
         opacity: 0.9;
     }
-}.check_btns{
+}
+
+.check_btns {
     position: absolute;
     top: 115px;
     right: 60px;
     display: flex;
-    
+
     height: 35px;
     line-height: 35px;
     font-weight: bold;
-    .this_all_btn{
+
+    .this_all_btn {
         cursor: pointer;
         margin: 0 10px 0 0;
         width: 70px;
@@ -63,7 +73,8 @@
         border-radius: 10px 10px 0 0;
         color: #000;
     }
-    .this_all_btn_act{
+
+    .this_all_btn_act {
         cursor: pointer;
         margin: 0 10px 0 0;
         width: 70px;
@@ -73,7 +84,8 @@
         border-radius: 10px 10px 0 0;
         color: #000;
     }
-    .this_to_do_btn{
+
+    .this_to_do_btn {
         cursor: pointer;
         margin: 0 10px 0 0;
         width: 70px;
@@ -81,7 +93,8 @@
         border: 1px #ff0 solid;
         border-radius: 10px 10px 0 0;
     }
-    .this_to_do_btn_act{
+
+    .this_to_do_btn_act {
         cursor: pointer;
         margin: 0 10px 0 0;
         width: 70px;
@@ -90,7 +103,8 @@
         background-color: rgb(92, 129, 185);
         border-radius: 10px 10px 0 0;
     }
-    .this_today_btn{
+
+    .this_today_btn {
         cursor: pointer;
         margin: 0 10px 0 0;
         width: 80px;
@@ -98,7 +112,8 @@
         border: 1px #ff0 solid;
         border-radius: 10px 10px 0 0;
     }
-    .this_today_btn_act{
+
+    .this_today_btn_act {
         cursor: pointer;
         margin: 0 10px 0 0;
         width: 80px;
@@ -107,7 +122,8 @@
         background-color: rgb(92, 129, 185);
         border-radius: 10px 10px 0 0;
     }
-    .this_finished_btn{
+
+    .this_finished_btn {
         cursor: pointer;
         width: 70px;
         text-align: center;
@@ -115,7 +131,8 @@
         border-radius: 10px 10px 0 0;
         color: 000;
     }
-    .this_finished_btn_act{
+
+    .this_finished_btn_act {
         cursor: pointer;
         width: 70px;
         text-align: center;
@@ -125,20 +142,30 @@
         color: 000;
     }
 }
-.to_do_space{
+
+.to_do_space {
     display: block;
     margin: 47px 0 0 0;
     border: 1px #ff0 solid;
     border-radius: 5px;
     padding: 5px;
     width: 100%;
-    .title{  
+
+    .title {
         margin: 0 0 10px 0;
         font-weight: bold;
         font-size: 20px;
         letter-spacing: 2px;
     }
-    .to_do_flex{
+
+    .loading_text {
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+        padding: 15px 0;
+    }
+
+    .to_do_flex {
         display: flex;
         justify-content: space-between;
         margin: 10px 0 0 0;
@@ -147,13 +174,16 @@
         background-color: wheat;
     }
 }
-.to_do_space_switch{
-   display: none;
+
+.to_do_space_switch {
+    display: none;
 }
-.to_do_items{
+
+.to_do_items {
     padding: 0 0 0 10px;
     width: 200px;
-    .to_do_item{
+
+    .to_do_item {
         cursor: pointer;
         display: block;
         width: 400px;
@@ -161,7 +191,8 @@
         line-height: 30px;
         font-size: 16px;
     }
-    .hide_to_do_item{
+
+    .hide_to_do_item {
         display: block;
         border: none;
         padding: 0 0 2px 0;
@@ -169,11 +200,12 @@
         width: 300px;
         height: 30px;
         line-height: 30px;
-        .to_do_item_input{
+
+        .to_do_item_input {
             margin: 0;
             border: 2px white solid;
             outline-color: white;
-            padding: 0 0  0 5px;
+            padding: 0 0 0 5px;
             width: 100%;
             height: 90%;
             font-size: 16px;
@@ -181,9 +213,11 @@
         }
     }
 }
-.to_do_icons{
+
+.to_do_icons {
     display: flex;
-    .finished_modify_icon{
+
+    .finished_modify_icon {
         margin: 2px 50px 0 10px;
         border: 1px #000 solid;
         border-radius: 100%;
@@ -194,11 +228,13 @@
         background-size: contain;
         background-position: center;
         background-color: rgb(187, 194, 191);
-        &:hover{
+
+        &:hover {
             opacity: 0.5;
         }
     }
-    .to_do_finished_icon{
+
+    .to_do_finished_icon {
         cursor: pointer;
         border-radius: 100%;
         width: 30px;
@@ -207,11 +243,13 @@
         background-repeat: no-repeat;
         background-size: contain;
         background-position: center;
-        &:hover{
+
+        &:hover {
             opacity: 0.5;
         }
     }
-    .to_do_trash_icon{
+
+    .to_do_trash_icon {
         margin: 2px 10px 0 10px;
         width: 25px;
         height: 25px;
@@ -219,12 +257,14 @@
         background-repeat: no-repeat;
         background-size: contain;
         background-position: center;
-        &:hover{
+
+        &:hover {
             opacity: 0.5;
         }
     }
 }
-.finished_space{
+
+.finished_space {
     display: block;
     margin: 47px 0 0 0;
     border: 1px #ff0 solid;
@@ -232,7 +272,8 @@
     padding: 5px;
     width: 430px;
     background-color: rgb(52, 91, 150);
-    .title{  
+
+    .title {
         display: inline-block;
         margin: 0 0 10px 0;
         width: 100px;
@@ -241,14 +282,17 @@
         letter-spacing: 2px;
         color: #000;
     }
-    .clear_all{
+
+    .clear_all {
         cursor: pointer;
-        &:hover{
+
+        &:hover {
             color: #f00;
             transition: 0.5s;
         }
     }
-    .finished_flex{
+
+    .finished_flex {
         display: flex;
         justify-content: space-between;
         margin: 10px 0 0 0;
@@ -257,23 +301,27 @@
         background-color: wheat;
     }
 }
-.finished_space_switch{
+
+.finished_space_switch {
     display: none;
 }
 
-.finished_items{
+.finished_items {
     width: 200px;
-    .finished_item{
-        padding: 0 0  0 5px;
+
+    .finished_item {
+        padding: 0 0 0 5px;
         width: 300px;
         height: 30px;
         line-height: 30px;
         font-size: 16px;
     }
 }
-.finished_icons{
+
+.finished_icons {
     display: flex;
-    .finished_return_icon{
+
+    .finished_return_icon {
         border-radius: 100%;
         width: 30px;
         height: 30px;
@@ -282,11 +330,13 @@
         background-repeat: no-repeat;
         background-size: contain;
         background-position: center;
-        &:hover{
+
+        &:hover {
             opacity: 0.5;
         }
     }
-    .finished_trash_icon{
+
+    .finished_trash_icon {
         margin: 2px 10px 0 10px;
         width: 25px;
         height: 25px;
@@ -294,15 +344,9 @@
         background-repeat: no-repeat;
         background-size: contain;
         background-position: center;
-        &:hover{
+
+        &:hover {
             opacity: 0.5;
         }
     }
 }
-
-
-
-
-
-
-
