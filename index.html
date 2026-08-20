@@ -15,58 +15,68 @@
             <div class="heading">TO-DO LIST</div>
             <!-- 新增欄位區塊 -->
             <div class="add_space">
-                <input class="add_content" type="text" placeholder="請輸入待辦事項" v-model.trim="addContent"
-                    @keyup.enter="addHandler()">
+                <input class="add_content" type="text" :placeholder="isEditStatus ? '修改完成後才可繼續其他動作' : '請輸入待辦事項'" v-model.trim="addContent"
+                   :disabled="isEditStatus" :class="{ 'input_editing_mode': isEditStatus }" @keyup.enter="addHandler()">
                 <div class="add_icon" @click="addHandler()"></div>
             </div>
             <!-- 完成、未完成按鈕 -->
             <div class="check_btns">
-                <div class="this_all_btn" :class="buttonClicked(theAllBtn)" @click.stop=" clickTheAllButton() ">All
-                </div>
-                <div class="this_to_do_btn" :class=" buttonClicked(theToDoBtn)" @click.stop=" clickToDoButton() ">未完成
-                </div>
-                <div class="this_today_btn" :class="buttonClicked(theTodayBtn)" @click.stop=" clickTodayButton() ">今天新增
+                <div class="this_all_btn" :class="buttonClicked(theAllBtn)" @click.stop="clickTheAllButton()">All</div>
+                <div class="this_to_do_btn" :class="buttonClicked(theToDoBtn)" @click.stop="clickToDoButton()">未完成</div>
+                <div class="this_today_btn" :class="buttonClicked(theTodayBtn)" @click.stop="clickTodayButton()">今天新增
                 </div>
                 <div class="this_finished_btn" :class="buttonClicked(theFinishedBtn)"
-                    @click.stop="clickFinishedButton() ">完成
-                </div>
+                    @click.stop="clickFinishedButton()">完成</div>
             </div>
             <!-- 待辦欄位區塊 -->
             <div class="to_do_space" :class="{to_do_space_switch: isCloseToDoSpace }"
-                v-if="this.typeButton !== this.theFinishedBtn ">
+                v-if="this.typeButton !== this.theFinishedBtn">
                 <h3 class="title">待辦事項</h3>
 
-                <!-- 1. 新增：載入中提示文字 -->
+                <!-- 載入中提示文字 -->
                 <div v-if="isLoading" class="loading_text">
                     ⏳ 資料載入中，請稍候...
                 </div>
 
-                <!-- 2. 修改：原本的 v-for 區塊加上 v-else (當載入完成後才顯示) -->
-                <div v-else class="to_do_flex" v-for="(item,index) in filteredToDoItem ">
-                    <div class="to_do_items">
-                        <div class="to_do_item" @click="modifyHandler(index)"
-                            v-show="!filteredToDoItem[index].isEditing">
-                            {{index + 1}}. {{item.content}}</div>
-                        <div class="hide_to_do_item" v-show="filteredToDoItem[index].isEditing">
-                            <input class="to_do_item_input" type="text" :placeholder="item.content"
-                                v-model.trim="item.content" @keyup.enter="finishedModifyHandler(index)">
+                <!-- 待辦清單區塊 -->
+                <div v-else class="to_do_flex" v-for="(item, index) in filteredToDoItem" :key="item.id">
+
+                    <!-- 1. 一般模式：未進入編輯時顯示 -->
+                    <template v-if="!item.isEditing">
+                        <div class="to_do_items">
+                            <div class="to_do_item" @click="modifyHandler(index)">
+                                {{index + 1}}. {{item.content}}
+                            </div>
                         </div>
-                    </div>
-                    <div class="to_do_icons">
-                        <div class="finished_modify_icon" v-if="filteredToDoItem[index].isEditing"
-                            @click="finishedModifyHandler(index)"></div>
-                        <div class="to_do_finished_icon" v-if="!isEditStatus" @click="finishHandler(index)"></div>
-                        <div class="to_do_trash_icon" v-if="!isEditStatus" @click.stop="deleteToDoItem(index)"></div>
-                    </div>
+                        <div class="to_do_icons">
+                            <div class="to_do_finished_icon" @click="finishHandler(index)"></div>
+                            <div class="to_do_trash_icon" @click.stop="deleteToDoItem(index)"></div>
+                        </div>
+                    </template>
+
+                    <!-- 2. 編輯模式：僅有該項目 isEditing 為 true 時顯示 -->
+                    <template v-else>
+                        <div class="to_do_items">
+                            <div class="hide_to_do_item">
+                                <input class="to_do_item_input" type="text" v-model.trim="item.content"
+                                    @keyup.enter="finishedModifyHandler(index)">
+                            </div>
+                        </div>
+                        <div class="to_do_icons">
+                            <div class="finished_modify_icon" @click="finishedModifyHandler(index)"></div>
+                        </div>
+                    </template>
+
                 </div>
             </div>
+
             <!-- 完成區塊 -->
             <div class="finished_space" :class="{finished_space_switch: isCloseFinishedSpace}"
-                v-if="this.typeButton === this.theAllBtn || this.typeButton === this.theFinishedBtn ">
+                v-if="this.typeButton === this.theAllBtn || this.typeButton === this.theFinishedBtn">
                 <h3 class="title">完成事項</h3>
                 <span class="clear_all" @click="clearAll()">(清除所有項目)</span>
                 <!-- 完成區塊 v-for位置 -->
-                <div class="finished_flex" v-for="(item,index) in finishedItems">
+                <div class="finished_flex" v-for="(item, index) in finishedItems" :key="item.id">
                     <div class="finished_items">
                         <div class="finished_item">{{index + 1}}. {{item.content}}</div>
                     </div>
@@ -83,7 +93,6 @@
         let vm = new Vue({
             el: '#app',
             data: {
-                // ⚠️ 請確認這裡已貼上正確的 GAS API 網址
                 GAS_API_URL: 'https://script.google.com/macros/s/AKfycbyn3mCwOTggZj5Qvje3H2XAC0d2GuTJ6EYFp8Dn137Be9mD54agj5ZkeyAjnAn-4jYlRg/exec',
 
                 isLoading: true,
@@ -95,11 +104,8 @@
 
                 addContent: '',
                 isEditStatus: false,
-                preEditIdx: -1,
-                editingIdx: -1,
                 tempContent: '',
 
-                // 👈 補上 missing 的變數（用於控制區塊收合/關閉）
                 isCloseToDoSpace: false,
                 isCloseFinishedSpace: false,
 
@@ -137,7 +143,6 @@
                     return { this_all_btn_act: this.typeButton === number };
                 },
 
-                // 👈 補上 missing 的 reSetInput 方法（點擊重設或清除輸入框）
                 reSetInput() {
                     this.addContent = '';
                 },
@@ -191,6 +196,7 @@
 
                 async addHandler() {
                     if (this.addContent) {
+                        if (this.isEditStatus) return; // 👈 加上這行
                         let now = new Date();
                         let dateStr = now.toLocaleString('zh-TW', { hour12: true });
                         let newId = Date.now().toString();
@@ -217,6 +223,7 @@
                 },
 
                 finishHandler(index) {
+                    if (this.isEditStatus) return; // 編輯中不允許觸發完成
                     let targetItem = this.filteredToDoItem[index];
                     if (targetItem) {
                         targetItem.status = 'finished';
@@ -229,6 +236,7 @@
                 },
 
                 finished_returnHandler(index) {
+                    if (this.isEditStatus) return; // 👈 加上這行
                     let targetItem = this.finishedItems[index];
                     if (targetItem) {
                         targetItem.status = 'pending';
@@ -241,6 +249,7 @@
                 },
 
                 deleteToDoItem(index) {
+                    if (this.isEditStatus) return; // 編輯中不允許刪除
                     let targetItem = this.filteredToDoItem[index];
                     if (targetItem) {
                         let idToDelete = targetItem.id;
@@ -250,6 +259,7 @@
                 },
 
                 deleteFinishItem(index) {
+                    if (this.isEditStatus) return; // 👈 加上這行
                     let targetItem = this.finishedItems[index];
                     if (targetItem) {
                         let idToDelete = targetItem.id;
@@ -258,21 +268,30 @@
                     }
                 },
 
+                // 核心修復 1：增加全域鎖定判斷
                 modifyHandler(index) {
-                    this.isEditStatus = true;
+                    // 如果目前已經在修改任何項目，直接跳出，不允許開啟第二個修改框
+                    if (this.isEditStatus) return;
+
                     let targetItem = this.filteredToDoItem[index];
-                    this.tempContent = targetItem.content;
-                    targetItem.isEditing = true;
+                    if (targetItem) {
+                        this.isEditStatus = true;
+                        this.tempContent = targetItem.content; // 暫存修改前的內容
+                        targetItem.isEditing = true;
+                    }
                 },
 
+                // 核心修復 2：完整重設編輯狀態
                 finishedModifyHandler(index) {
                     let targetItem = this.filteredToDoItem[index];
                     if (targetItem) {
+                        // 若修改內容為空，自動還原為修改前內容
                         if (!targetItem.content) {
                             targetItem.content = this.tempContent;
                         }
                         targetItem.isEditing = false;
                         this.isEditStatus = false;
+                        this.tempContent = '';
 
                         this.sendApi({
                             action: 'update',
@@ -283,6 +302,7 @@
                 },
 
                 clearAll() {
+                    if (this.isEditStatus) return; // 👈 加上這行
                     let itemsToDelete = [...this.finishedItems];
                     itemsToDelete.forEach(item => {
                         this.allTasks = this.allTasks.filter(t => t.id !== item.id);
